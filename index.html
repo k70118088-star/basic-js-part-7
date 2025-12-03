@@ -6,15 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Text Editor</title>
     <link rel="stylesheet" href="src/output.css">
-
 </head>
 
 <body class="min-h-screen flex flex-col items-center justify-start pt-20 bg-[#F5F5F5]">
     <h1 class="text-4xl font-normal text-[#808080]  mb-10">Text Editor</h1>
-
     <div class="bg-white w-full max-w-md rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.08)] p-8">
         <p id="sampleText" class="text-center text-2xl font-semibold mb-6">This is sample text.</p>
-
         <div class="dropdown group mb-3">
             <button data-type="color"
                 class="w-full flex items-center justify-between [border:1px_solid_#0000001A] rounded-lg p-3 text-left text-gray-600 focus:outline-none">
@@ -32,7 +29,6 @@
                 <li data-value="#16A34A" class="option p-3 cursor-pointer text-sm">Green</li>
             </ul>
         </div>
-
         <div class="dropdown group mb-3">
             <button data-type="size"
                 class="w-full flex items-center justify-between [border:1px_solid_#0000001A] rounded-lg p-3 text-left text-gray-600 focus:outline-none">
@@ -50,7 +46,6 @@
                 <li data-value="30px" class="option p-3 cursor-pointer text-sm">30px</li>
             </ul>
         </div>
-
         <div class="dropdown group mb-3">
             <button data-type="align"
                 class="w-full flex items-center justify-between [border:1px_solid_#0000001A] rounded-lg p-3 text-left text-gray-600 focus:outline-none">
@@ -67,7 +62,6 @@
                 <li data-value="right" class="option p-3 cursor-pointer text-sm">Right</li>
             </ul>
         </div>
-
         <div class="dropdown group mb-3">
             <button data-type="family"
                 class="w-full flex items-center justify-between [border:1px_solid_#0000001A] rounded-lg p-3 text-left text-gray-600 focus:outline-none">
@@ -86,7 +80,6 @@
                 </li>
             </ul>
         </div>
-
         <div class="dropdown group mb-3">
             <button data-type="decoration"
                 class="w-full flex items-center justify-between [border:1px_solid_#0000001A] rounded-lg p-3 text-left text-gray-600 focus:outline-none">
@@ -103,7 +96,6 @@
                 <li data-value="line-through" class="option p-3 cursor-pointer text-sm">Line Through</li>
             </ul>
         </div>
-
         <div class="dropdown group">
             <button data-type="weight"
                 class="w-full flex items-center justify-between [border:1px_solid_#0000001A] rounded-lg p-3 text-left text-gray-600 focus:outline-none">
@@ -122,53 +114,39 @@
             </ul>
         </div>
     </div>
-
     <script>
         document.querySelectorAll('.dropdown').forEach(drop => {
             const btn = drop.querySelector('button');
             const menu = drop.querySelector('.dropdown-menu');
             const label = drop.querySelector('.dropdown-label');
             const icon = btn.querySelector('svg');
-
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
-
                 document.querySelectorAll('.dropdown').forEach(d => {
                     if (d !== drop) {
                         d.querySelector('.dropdown-menu').classList.add('hidden');
                         d.querySelector('svg').classList.remove('rotate-180');
                     }
                 });
-
                 menu.classList.toggle('hidden');
-
                 icon.classList.toggle('rotate-180');
             });
-
             drop.querySelectorAll('.option').forEach(opt => {
                 opt.addEventListener('click', (ev) => {
                     ev.stopPropagation();
-
                     const value = opt.getAttribute('data-value');
-
                     label.textContent = opt.textContent;
-
                     menu.classList.add('hidden');
-
                     icon.classList.remove('rotate-180');
-
                     applyOption(btn.getAttribute('data-type'), value);
                 });
             });
         });
-
         document.addEventListener('click', () => {
             document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.add('hidden'));
             document.querySelectorAll('.dropdown svg').forEach(i => i.classList.remove('rotate-180'));
         });
-
         const sample = document.getElementById('sampleText');
-
         function applyOption(type, value) {
             switch (type) {
                 case 'color':
@@ -191,7 +169,6 @@
                     break;
             }
         }
-        
     </script>
 </body>
 
